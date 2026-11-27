@@ -1,0 +1,23 @@
+/* Reset + typography + utilities. Optional local fonts: add @font-face for assets/fonts/Cairo.woff2 here. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--font);font-size:var(--fs-base);line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{line-height:1.3;margin:0;font-weight:700}
+h1{font-size:var(--fs-xl)}h2{font-size:var(--fs-lg)}h3{font-size:var(--fs-md)}
+p{margin:0}a{color:var(--primary);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.ic-sm{width:14px;height:14px}.ic-lg{width:24px;height:24px}
+.num,.tnum{font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}.text-2{color:var(--text-2)}.small{font-size:var(--fs-sm)}.xs{font-size:var(--fs-xs)}
+.bold{font-weight:700}.semi{font-weight:600}
+.flex{display:flex;gap:var(--s2);align-items:center}.flex-wrap{flex-wrap:wrap}.between{justify-content:space-between}.col{flex-direction:column;align-items:stretch}.grow{flex:1;min-width:0}
+.grid{display:grid;gap:var(--s4)}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mt1{margin-top:var(--s2)}.mt2{margin-top:var(--s4)}.mt3{margin-top:var(--s5)}.mb2{margin-bottom:var(--s4)}
+.hidden{display:none!important}.center{text-align:center}.nowrap{white-space:nowrap}
+.text-danger{color:var(--danger)}.text-success{color:var(--success)}.text-warning{color:var(--warning)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--primary) 40%,transparent);outline-offset:1px}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل الدخول — Clinic ERP</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<div id="root"></div>
+
+<script src="assets/data/services-sample.js"></script>
+<script src="assets/data/drugs-sample.js"></script>
+<script src="assets/data/icd10-sample.js"></script>
+
+<script src="js/core/utils.js"></script>
+<script src="js/core/events.js"></script>
+<script src="js/lang/en.js"></script>
+<script src="js/core/i18n.js"></script>
+<script src="js/core/db.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/rbac.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/seed.js"></script>
+<script src="js/core/icons.js"></script>
+<script src="js/ui/toast.js"></script>
+
+<script>
+(function () {
+  var U = App.U;
+  App.ensureSeed();
+  if (App.auth.user()) { location.replace('index.html'); return; }
+  App.store.applyPrefs();
+
+  var s = App.store.settings();
+  var reason = new URLSearchParams(location.search).get('r');
+  var note = reason === 'timeout'
+    ? '<div class="alert-bar alert-warn">انتهت الجلسة لعدم النشاط. سجّل الدخول مرة أخرى.</div>'
+    : '';
+
+  var roles = App.db.all('users').filter(function (u) { return u.active; });
+
+  document.getElementById('root').innerHTML =
+    '<div class="login">' +
+      '<div class="login-form"><div class="inner">' +
+        '<img src="assets/img/logo.svg" alt="" style="width:56px;height:56px">' +
+        '<h1 style="margin:12px 0 4px">' + U.esc(s.name) + '</h1>' +
+        '<p class="muted small" style="margin:0 0 20px">نظام إدارة العيادة — سجّل الدخول للمتابعة</p>' +
+        note +
+        '<form id="lf" style="display:flex;flex-direction:column;gap:14px">' +
+          '<div class="field"><label for="u">اسم المستخدم</label><input class="input" id="u" name="u" autocomplete="username" required></div>' +
+          '<div class="field"><label for="p">كلمة المرور</label><input class="input" id="p" name="p" type="password" autocomplete="current-password" required></div>' +
+          '<label class="check"><input type="checkbox" id="rem"><span>تذكّرني على هذا الجهاز</span></label>' +
+          '<div id="err"></div>' +
+          '<button class="btn btn-primary" type="submit">دخول</button>' +
+        '</form>' +
+        '<div class="small muted" style="margin:22px 0 8px">حسابات تجريبية — كلمة المرور 123456</div>' +
+        '<div class="quick-roles">' + roles.map(function (u) {
+          return '<button class="btn btn-secondary btn-sm" data-q="' + U.esc(u.username) + '" type="button">' + U.esc(App.rbac.roleName(u.role)) + '</button>';
+        }).join('') + '</div>' +
+      '</div></div>' +
+      '<div class="login-art">' +
+        '<img src="assets/img/login-bg.svg" alt="">' +
+        '<div><b style="font-size:20px">' + U.esc(s.name) + '</b><div class="small" style="opacity:.85">' + U.esc(s.printHeader || '') + '</div></div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="login-corner">' +
+      '<button class="btn btn-icon" id="langBtn" title="اللغة"><b class="xs">' + (App.i18n.lang === 'ar' ? 'EN' : 'ع') + '</b></button>' +
+      '<button class="btn btn-icon" id="themeBtn" title="الثيم">' + U.icon(App.store.prefs().theme === 'dark' ? 'sun' : 'moon') + '</button>' +
+    '</div>';
+
+  var uEl = document.getElementById('u'), pEl = document.getElementById('p');
+  document.getElementById('lf').onsubmit = function (e) {
+    e.preventDefault();
+    var r = App.auth.login(uEl.value, pEl.value, document.getElementById('rem').checked);
+    if (!r.ok) { document.getElementById('err').innerHTML = '<div class="alert-bar alert-warn">' + U.esc(r.msg) + '</div>'; return; }
+    location.href = 'index.html';
+  };
+  document.querySelector('.quick-roles').onclick = function (e) {
+    var b = e.target.closest('[data-q]'); if (!b) return;
+    uEl.value = b.dataset.q; pEl.value = '123456'; uEl.focus();
+  };
+  document.getElementById('langBtn').onclick = function () {
+    App.store.setPrefs({ lang: App.i18n.lang === 'ar' ? 'en' : 'ar' });
+    location.reload();
+  };
+  document.getElementById('themeBtn').onclick = function () {
+    App.store.setPrefs({ theme: App.store.prefs().theme === 'dark' ? 'light' : 'dark' });
+    location.reload();
+  };
+})();
+</script>
+</body>
+</html>

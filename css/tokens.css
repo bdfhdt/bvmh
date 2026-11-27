@@ -1,0 +1,17 @@
+/* Design tokens */
+:root{
+  --primary:#0E7C86;--primary-hover:#0B646C;--primary-soft:#E6F4F5;--on-primary:#fff;
+  --secondary:#3B82F6;--success:#16A34A;--warning:#F59E0B;--danger:#DC2626;--info:#0284C7;
+  --success-soft:#E8F6EE;--warning-soft:#FEF5E4;--danger-soft:#FDECEC;--info-soft:#E5F3FA;
+  --bg:#F5F7FA;--surface:#FFFFFF;--elevated:#FFFFFF;--border:#E5E9F0;--hover:#F1F5F9;
+  --text:#0F172A;--text-2:#475569;--muted:#94A3B8;
+  --st-booked:#64748B;--st-confirmed:#3B82F6;--st-arrived:#8B5CF6;--st-inside:#0E7C86;--st-done:#16A34A;--st-cancelled:#9CA3AF;--st-noshow:#DC2626;
+  --font:"Cairo","Inter",system-ui,"Segoe UI",Tahoma,sans-serif;
+  --fs-xs:12px;--fs-sm:13px;--fs-base:14px;--fs-md:16px;--fs-lg:20px;--fs-xl:24px;--fs-2xl:32px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;
+  --r-field:8px;--r-card:12px;--r-modal:16px;--r-pill:999px;
+  --sh-sm:0 1px 2px rgba(15,23,42,.06),0 1px 3px rgba(15,23,42,.05);
+  --sh-md:0 6px 16px rgba(15,23,42,.10);--sh-lg:0 20px 48px rgba(15,23,42,.18);
+  --z-dropdown:100;--z-sticky:200;--z-drawer:300;--z-modal:400;--z-toast:500;--z-palette:600;
+  --sidebar-w:264px;--sidebar-mini:72px;--topbar-h:64px;
+}
